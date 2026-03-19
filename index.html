@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Du Lịch Đi Lại</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    .no-scroll::-webkit-scrollbar { display: none; }
+    .no-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+    .pill {
+      transition: none !important;
+      cursor: pointer;
+    }
+    .pill-active {
+      background-color: #3B82F6 !important;
+      color: white !important;
+      border-color: #3B82F6 !important;
+    }
+    .pill-inactive {
+      background-color: white !important;
+      color: #6B7280 !important;
+      border-color: #E5E7EB !important;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 flex justify-center min-h-screen">
+
+<div class="w-full max-w-sm bg-gray-100 min-h-screen flex flex-col">
+  <!-- HEADER -->
+  <div style="background:#1a7fd4" class="px-4 pt-2 pb-0">
+    <div class="flex items-center justify-between mb-3"> <button class="w-8 h-8 rounded-full bg-white/25 flex items-center justify-center text-white hover:bg-white/40 transition cursor-pointer">
+  <i class="fa-solid fa-arrow-left text-sm"></i></button>
+      <span class="text-white font-bold text-lg">Du lịch đi lại</span>
+      <div class="relative">
+        <div onclick="toggleLang()" class="flex items-center gap-1 bg-white/25 rounded-full px-2 py-1 cursor-pointer hover:bg-white/35 transition">
+          <img id="lang-flag" src="https://flagcdn.com/w20/vn.png" class="w-4 h-3 rounded-sm object-cover"/>
+          <span id="lang-label" class="text-white text-xs font-bold">VNI</span>
+          <i class="fa-solid fa-chevron-down text-white text-xs"></i>
+        </div>
+        <div id="lang-dropdown" class="hidden absolute right-0 top-9 bg-white rounded-xl shadow-lg overflow-hidden z-50 w-32">
+          <div onclick="setLang('vi')" class="flex items-center gap-2 px-3 py-2 cursor-pointer hover:bg-blue-50 text-sm font-semibold text-gray-700">
+            <img src="https://flagcdn.com/w20/vn.png" class="w-5 h-3.5 rounded-sm object-cover"/>
+            <span>Tiếng Việt</span>
+          </div>
+          <div onclick="setLang('en')" class="flex items-center gap-2 px-3 py-2 cursor-pointer hover:bg-blue-50 text-sm font-semibold text-gray-700">
+            <img src="https://flagcdn.com/w20/gb.png" class="w-5 h-3.5 rounded-sm object-cover"/>
+            <span>English</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Search -->
+    <div class="flex items-center bg-white/90 rounded-full px-4 py-2 gap-2 mb-0">
+      <i class="fa-solid fa-magnifying-glass text-gray-400 text-sm"></i>
+      <input type="text" placeholder="Nhập nội dung tìm kiếm..."
+        class="flex-1 text-sm text-gray-400 outline-none bg-transparent"/>
+      <i class="fa-solid fa-sliders text-blue-400 text-sm"></i>
+    </div>
+  </div>
+
+  <!-- SCROLL CONTENT -->
+  <div class="flex-1 overflow-y-auto no-scroll">
+
+    <!-- NỀN GRADIENT XANH -->
+    <div style="background: linear-gradient(180deg, #1a7fd4 0%, #5bb8f5 60%, #e8f4ff 100%)" class="px-3 pt-3 pb-6">
+
+      <!-- BANNER: auto slideshow 2 ảnh -->
+      <div class="relative mt-3 rounded-2xl overflow-hidden shadow" style="height:140px;">
+        <!-- Ảnh 1 -->
+        <div id="slide-1" class="absolute inset-0 transition-opacity duration-700 opacity-100">
+          <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80"
+               alt="Paris" class="w-full h-full object-cover"/>
+          <div class="absolute inset-0 bg-gradient-to-r from-black/40 to-transparent"></div>
+          <div class="absolute top-2 left-2 bg-white/90 rounded px-1.5 py-0.5 text-blue-600 text-xs font-extrabold leading-none">logo<br>here</div>
+          <div class="absolute bottom-6 left-3">
+            <p class="text-white font-semibold text-xs italic drop-shadow">Khám phá</p>
+            <p class="text-orange-400 font-extrabold text-sm leading-tight uppercase drop-shadow">CUNG ĐƯỜNG</p>
+            <p class="text-white font-extrabold text-xs leading-tight uppercase drop-shadow">THƠ MỘNG NHẤT trời Âu</p>
+            <p class="text-white/80 text-xs mt-0.5">ĐỨC · LUX · PHÁP · BỈ · HÀ LAN</p>
+          </div>
+        </div>
+        <!-- Ảnh 2 -->
+        <div id="slide-2" class="absolute inset-0 transition-opacity duration-700 opacity-0">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80"
+               alt="Biển" class="w-full h-full object-cover"/>
+          <div class="absolute inset-0 bg-gradient-to-r from-black/40 to-transparent"></div>
+          <div class="absolute top-2 left-2 bg-white/90 rounded px-1.5 py-0.5 text-blue-600 text-xs font-extrabold leading-none">logo<br>here</div>
+          <div class="absolute bottom-6 left-3">
+            <p class="text-white font-semibold text-xs italic drop-shadow">Khám phá</p>
+            <p class="text-orange-400 font-extrabold text-sm leading-tight uppercase drop-shadow">BIỂN ĐẢO</p>
+            <p class="text-white font-extrabold text-xs leading-tight uppercase drop-shadow">THIÊN ĐƯỜNG NHIỆT ĐỚI</p>
+            <p class="text-white/80 text-xs mt-0.5">PHÚ QUỐC · CÔN ĐẢO · LÝ SƠN</p>
+          </div>
+        </div>
+        <!-- Dots -->
+        <div class="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1 z-10">
+          <span id="dot-1" class="w-4 h-1.5 bg-white rounded-full transition-all"></span>
+          <span id="dot-2" class="w-1.5 h-1.5 bg-white/50 rounded-full transition-all"></span>
+        </div>
+      </div>
+
+      <!-- CARD TRẮNG: icon hàng 1 -->
+      <div class="bg-white rounded-2xl px-3 py-3 mt-3 shadow-sm">
+        <div class="flex justify-around">
+          <div class="flex flex-col items-center gap-1 cursor-pointer group">
+            <div class="w-10 h-10 bg-blue-50 rounded-full flex items-center justify-center group-hover:bg-blue-100 transition">
+              <img src="./icon/maybay.svg" alt="Máy bay" class="w-6 h-6 object-contain"/>
+            </div>
+            <span class="text-xs text-gray-600">Máy bay</span>
+          </div>
+          <div class="flex flex-col items-center gap-1 cursor-pointer group">
+            <div class="w-10 h-10 bg-green-50 rounded-full flex items-center justify-center group-hover:bg-green-100 transition">
+              <img src="./icon/xekhach.svg" alt="Xe khách" class="w-6 h-6 object-contain"/>
+            </div>
+            <span class="text-xs text-gray-600">Xe khách</span>
+          </div>
+          <div class="flex flex-col items-center gap-1 cursor-pointer group">
+            <div class="w-10 h-10 bg-red-50 rounded-full flex items-center justify-center group-hover:bg-red-100 transition">
+              <img src="./icon/khachsan.svg" alt="Tàu hỏa" class="w-6 h-6 object-contain"/>
+            </div>
+            <span class="text-xs text-gray-600">Tàu hỏa</span>
+          </div>
+          <div class="flex flex-col items-center gap-1 cursor-pointer group">
+            <div class="w-10 h-10 bg-blue-50 rounded-full flex items-center justify-center group-hover:bg-blue-100 transition">
+              <img src="./icon/khachsan.svg" alt="Khách sạn" class="w-6 h-6 object-contain"/>
+            </div>
+            <span class="text-xs text-gray-600">Khách sạn</span>
+          </div>
+          <div class="flex flex-col items-center gap-1 cursor-pointer group">
+            <div class="w-10 h-10 bg-blue-50 rounded-full flex items-center justify-center group-hover:bg-blue-100 transition">
+              <img src="./icon/taxi.svg" alt="Taxi" class="w-6 h-6 object-contain"/>
+            </div>
+            <span class="text-xs text-gray-600">Taxi</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ICON hàng 2: vuông bo tròn, nền trắng như Figma -->
+      <div class="flex justify-around px-1 pt-4">
+        <div class="flex flex-col items-center gap-1 cursor-pointer group">
+          <div class="w-12 h-12 bg-white/80 rounded-2xl flex items-center justify-center group-hover:bg-white transition shadow-sm">
+            <img src="./icon/vuichoi.svg" alt="Vui chơi" class="w-7 h-7 object-contain"/>
+          </div>
+          <span class="text-xs text-gray-700 text-center font-medium">Vui chơi</span>
+        </div>
+        <div class="flex flex-col items-center gap-1 cursor-pointer group">
+          <div class="w-12 h-12 bg-white/80 rounded-2xl flex items-center justify-center group-hover:bg-white transition shadow-sm">
+            <img src="./icon/vetour.svg" alt="Vé Tour" class="w-7 h-7 object-contain"/>
+          </div>
+          <span class="text-xs text-gray-700 text-center font-medium">Vé Tour</span>
+        </div>
+        <div class="flex flex-col items-center gap-1 cursor-pointer group">
+          <div class="w-12 h-12 bg-white/80 rounded-2xl flex items-center justify-center group-hover:bg-white transition shadow-sm">
+            <img src="./icon/5g.svg" alt="Data Roaming" class="w-7 h-7 object-contain"/>
+          </div>
+          <span class="text-xs text-gray-700 text-center font-medium leading-tight">Data<br>Roaming</span>
+        </div>
+        <div class="flex flex-col items-center gap-1 cursor-pointer group">
+          <div class="w-12 h-12 bg-white/80 rounded-2xl flex items-center justify-center group-hover:bg-white transition shadow-sm">
+            <img src="./icon/esim.svg" alt="Esim" class="w-7 h-7 object-contain"/>
+          </div>
+          <span class="text-xs text-gray-700 text-center font-medium">Esim</span>
+        </div>
+        <div class="flex flex-col items-center gap-1 cursor-pointer group">
+          <div class="w-12 h-12 bg-white/80 rounded-2xl flex items-center justify-center group-hover:bg-white transition shadow-sm">
+            <img src="./icon/all.svg" alt="Xem tất cả" class="w-7 h-7 object-contain"/>
+          </div>
+          <span class="text-xs text-gray-700 text-center font-medium leading-tight">Xem tất cả</span>
+        </div>
+      </div>
+
+    </div><!-- end nền xanh -->
+
+    <!-- NỀN XÁM: tiêu đề + pills + cards -->
+    <div class="bg-gray-100 px-4 pt-4 pb-24 overflow-hidden">
+      <div class="flex justify-between items-center mb-3">
+        <span class="font-bold text-gray-800">Bạn muốn đi đâu?</span>
+        <a href="#" class="text-blue-500 text-xs font-semibold hover:underline">Xem tất cả <i class="fa-solid fa-chevron-right text-xs"></i></a>
+      </div>
+
+      <!-- PILLS -->
+      <div class="flex gap-2 mb-4 no-scroll overflow-x-auto">
+        <button onclick="setPill(this)" class="pill pill-active flex-shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold border">Đề xuất</button>
+        <button onclick="setPill(this)" class="pill pill-inactive flex-shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold border">Du lịch tâm linh</button>
+        <button onclick="setPill(this)" class="pill pill-inactive flex-shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold border">Du lịch nghỉ dưỡng</button>
+        <button onclick="setPill(this)" class="pill pill-inactive flex-shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold border">Food tour</button>
+      </div>
+
+      <!-- CARDS cuộn ngang -->
+      <div class="flex gap-2 no-scroll overflow-x-auto">
+
+        <div class="flex-shrink-0 w-24 rounded-3xl cursor-pointer bg-white hover:shadow-xl hover:-translate-y-1 transition-all shadow-md">
+          <div class="p-1.5 pb-1">
+            <img src="https://images.unsplash.com/photo-1555921015-5532091f6026?w=400&q=90"
+                 class="w-full h-32 object-cover rounded-2xl" style="filter:saturate(1.2) contrast(1.05)"/>
+          </div>
+          <div class="px-1 pb-2 pt-1 text-center">
+            <p class="font-bold text-gray-800 text-xs">Hà Nội</p>
+          </div>
+        </div>
+
+        <div class="flex-shrink-0 w-24 rounded-3xl cursor-pointer bg-white hover:shadow-xl hover:-translate-y-1 transition-all shadow-md">
+          <div class="p-1.5 pb-1">
+            <img src="https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?w=400&q=90"
+                 class="w-full h-32 object-cover rounded-2xl" style="filter:saturate(1.2) contrast(1.05)"/>
+          </div>
+          <div class="px-1 pb-2 pt-1 text-center">
+            <p class="font-bold text-gray-800 text-xs">Đà Nẵng</p>
+          </div>
+        </div>
+
+        <div class="flex-shrink-0 w-24 rounded-3xl cursor-pointer bg-white hover:shadow-xl hover:-translate-y-1 transition-all shadow-md">
+          <div class="p-1.5 pb-1">
+            <img src="https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=400&q=90"
+                 class="w-full h-32 object-cover rounded-2xl" style="filter:saturate(1.2) contrast(1.05)"/>
+          </div>
+          <div class="px-1 pb-2 pt-1 text-center">
+            <p class="font-bold text-gray-800 text-xs">Sài Gòn</p>
+          </div>
+        </div>
+
+        <div class="flex-shrink-0 w-24 rounded-3xl cursor-pointer bg-white hover:shadow-xl hover:-translate-y-1 transition-all shadow-md">
+          <div class="p-1.5 pb-1">
+            <img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=400&q=90"
+                 class="w-full h-32 object-cover rounded-2xl" style="filter:saturate(1.2) contrast(1.05)"/>
+          </div>
+          <div class="px-1 pb-2 pt-1 text-center">
+            <p class="font-bold text-gray-800 text-xs">Nha Trang</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- end scroll -->
+
+  <!-- STICKY BOTTOM AREA -->
+  <div class="sticky bottom-0 z-50 pb-3 px-4">
+    <!-- Chatbot button -->
+    <div class="flex justify-end mb-2">
+      <div onclick="" class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center shadow-lg cursor-pointer hover:bg-blue-600 hover:scale-110 transition-all">
+        <img src="./icon/Union.svg" alt="Chatbot" class="w-8 h-8 object-contain"/>
+      </div>
+    </div>
+    <!-- Thanh nav bo tròn pill -->
+    <div class="bg-white rounded-full shadow-xl px-4 py-2.5 flex items-center justify-between">
+      <div class="flex items-center gap-2 bg-blue-500 text-white rounded-full px-5 py-2 cursor-pointer hover:bg-blue-600 transition">
+        <img src="./icon/home.svg" alt="Trang chủ" class="w-5 h-5 object-contain"/>
+        <span class="text-sm font-semibold">Trang chủ</span>
+      </div>
+      <div class="flex-1 flex justify-around items-center">
+        <div class="cursor-pointer flex items-center justify-center w-10 h-10 rounded-full hover:bg-gray-100 transition">
+          <img src="./icon/local.svg" alt="Bản đồ" class="w-6 h-6 object-contain"/>
+        </div>
+        <div class="cursor-pointer flex items-center justify-center w-10 h-10 rounded-full hover:bg-gray-100 transition">
+          <img src="./icon/save.svg" alt="Đã lưu" class="w-6 h-6 object-contain"/>
+        </div>
+        <div class="cursor-pointer flex items-center justify-center w-10 h-10 rounded-full hover:bg-gray-100 transition">
+          <img src="./icon/human.svg" alt="Tài khoản" class="w-6 h-6 object-contain"/>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // Toggle lang dropdown
+  function toggleLang() {
+    document.getElementById('lang-dropdown').classList.toggle('hidden');
+  }
+  function setLang(lang) {
+    if (lang === 'vi') {
+      document.getElementById('lang-flag').src = 'https://flagcdn.com/w20/vn.png';
+      document.getElementById('lang-label').textContent = 'VNI';
+    } else {
+      document.getElementById('lang-flag').src = 'https://flagcdn.com/w20/gb.png';
+      document.getElementById('lang-label').textContent = 'ENG';
+    }
+    document.getElementById('lang-dropdown').classList.add('hidden');
+  }
+  document.addEventListener('click', function(e) {
+    const dd = document.getElementById('lang-dropdown');
+    if (!dd.classList.contains('hidden') && !dd.parentElement.contains(e.target)) {
+      dd.classList.add('hidden');
+    }
+  });
+  // Auto slideshow
+  let current = 1;
+  setInterval(() => {
+    const s1 = document.getElementById('slide-1');
+    const s2 = document.getElementById('slide-2');
+    const d1 = document.getElementById('dot-1');
+    const d2 = document.getElementById('dot-2');
+    if (current === 1) {
+      s1.classList.replace('opacity-100', 'opacity-0');
+      s2.classList.replace('opacity-0', 'opacity-100');
+      d1.classList.replace('w-4', 'w-1.5');
+      d1.classList.replace('bg-white', 'bg-white/50');
+      d2.classList.replace('w-1.5', 'w-4');
+      d2.classList.replace('bg-white/50', 'bg-white');
+      current = 2;
+    } else {
+      s2.classList.replace('opacity-100', 'opacity-0');
+      s1.classList.replace('opacity-0', 'opacity-100');
+      d2.classList.replace('w-4', 'w-1.5');
+      d2.classList.replace('bg-white', 'bg-white/50');
+      d1.classList.replace('w-1.5', 'w-4');
+      d1.classList.replace('bg-white/50', 'bg-white');
+      current = 1;
+    }
+  }, 3000);
+
+  // Pills
+  // Pills - chuyển ngay không delay
+  function setPill(btn) {
+    document.querySelectorAll('.pill').forEach(p => {
+      p.classList.remove('pill-active');
+      p.classList.add('pill-inactive');
+    });
+    btn.classList.remove('pill-inactive');
+    btn.classList.add('pill-active');
+  }
+</script>
+</body>
+</html>
